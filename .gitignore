@@ -1,0 +1,6 @@
+*.xlsx
+*.pyc
+__pycache__/
+.DS_Store
+extract_data.py
+需求.md

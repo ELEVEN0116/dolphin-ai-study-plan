@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海豚AI学 · 学情规划</title>
+  <style>
+    :root {
+      --primary: #8072FF;
+      --primary-light: #eeecff;
+      --primary-dark: #6358d6;
+      --accent: #ff6d3f;
+      --accent-light: #fff3ef;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1a1a2e;
+      --text-secondary: #5f6368;
+      --border: #e0e4e8;
+      --success: #34a853;
+      --warning: #fbbc04;
+      --radius: 12px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, #a599ff 100%);
+      color: white;
+      padding: 2rem 1.5rem 3rem;
+      text-align: center;
+      position: relative;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 0; right: 0;
+      height: 40px;
+      background: var(--bg);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-wrap: balance;
+    }
+    .header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ── Form Card ── */
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 1.75rem 1.5rem;
+      margin-top: -1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .form-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .form-group select,
+    .form-group input {
+      padding: 0.65rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: white;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%235f6368' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5l6.5 6.5 6.5-6.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2rem;
+    }
+    .form-group select:focus,
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .score-hint {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+    .score-badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+    .score-badge.low { background: #fce8e6; color: #d93025; }
+    .score-badge.mid { background: #fef7e0; color: #e37400; }
+    .score-badge.high { background: #e6f4ea; color: #137333; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(135deg, var(--accent), #ff8a65);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.75rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+      touch-action: manipulation;
+    }
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(255,109,63,0.35);
+    }
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ── Result Area ── */
+    #result-area {
+      display: none;
+      margin-top: 1.5rem;
+      padding-bottom: 3rem;
+    }
+    #result-area.visible { display: block; }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2rem 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    /* ── Exam Info Card ── */
+    .exam-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .exam-card .city-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+    .exam-card .policy {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .score-lines {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .score-line-item {
+      flex: 1;
+      min-width: 140px;
+      background: var(--primary-light);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      text-align: center;
+    }
+    .score-line-item .label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .score-line-item .value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .school-list {
+      list-style: none;
+    }
+    .school-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .school-list li:last-child { border-bottom: none; }
+    .school-level {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .school-level.省重点高中 { background: var(--primary-light); color: var(--primary); }
+    .school-level.市重点高中 { background: #fef7e0; color: #e37400; }
+    .school-level.普通高中 { background: #f1f3f4; color: var(--text-secondary); }
+    .school-level.普通中学 { background: #f1f3f4; color: var(--text-secondary); }
+
+    /* ── Diagnosis Card ── */
+    .diagnosis-card {
+      background: linear-gradient(135deg, var(--accent), #ff8a65);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      color: white;
+      margin-bottom: 1rem;
+    }
+    .diagnosis-card .core-label {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-bottom: 0.25rem;
+    }
+    .diagnosis-card .core-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .diagnosis-card .core-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      opacity: 0.95;
+    }
+
+    /* ── Chapter Cards ── */
+    .chapter-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .chapter-header {
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .chapter-header:hover { background: var(--primary-light); }
+    .chapter-header .left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 0;
+    }
+    .chapter-num {
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .chapter-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .chapter-month {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      margin-left: 0.5rem;
+    }
+    .chapter-arrow {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+      margin-left: 0.5rem;
+    }
+    .chapter-card.open .chapter-arrow { transform: rotate(180deg); }
+
+    .chapter-body {
+      display: none;
+      padding: 0 1.25rem 1.25rem;
+    }
+    .chapter-card.open .chapter-body { display: block; }
+
+    .sub-section {
+      margin-bottom: 1.25rem;
+    }
+    .sub-section:last-child { margin-bottom: 0; }
+    .sub-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .sub-section p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+    }
+    .tag-list li {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+    .tag-list.hard li {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .num-list {
+      list-style: none;
+      counter-reset: item;
+    }
+    .num-list li {
+      counter-increment: item;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      padding: 0.35rem 0;
+      padding-left: 1.75rem;
+      position: relative;
+    }
+    .num-list li::before {
+      content: counter(item);
+      position: absolute;
+      left: 0;
+      top: 0.35rem;
+      width: 1.3rem;
+      height: 1.3rem;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .num-list.problem li::before {
+      background: #fce8e6;
+      color: #d93025;
+    }
+    .num-list.solution li::before {
+      background: #e6f4ea;
+      color: #137333;
+    }
+
+    .dolphin-group {
+      margin-bottom: 0.5rem;
+    }
+    .dolphin-group .dolphin-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.3rem;
+    }
+    .dolphin-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      list-style: none;
+    }
+    .dolphin-tag-list li {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+    .dolphin-tag-list.video li {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .dolphin-tag-list.exercise li {
+      background: #e6f4ea;
+      color: #137333;
+    }
+
+    /* ── Resource Summary ── */
+    .resource-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .resource-card h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.75rem 0;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeInUp 0.4s ease-out forwards;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .header h1 { font-size: 1.4rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 1.25rem 1rem; }
+      .score-lines { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>海豚AI学 · 专属学情规划</h1>
+    <p>输入孩子信息，30秒生成个性化数学提升方案</p>
+  </div>
+
+  <div class="container">
+    <div class="form-card animate-in">
+      <div class="form-title">
+        <span>📋</span> 填写孩子的基本信息
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="sel-province">省份</label>
+          <select id="sel-province"><option value="">请选择省份</option></select>
+        </div>
+        <div class="form-group">
+          <label for="sel-city">城市</label>
+          <select id="sel-city" disabled><option value="">请先选择省份</option></select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="sel-grade">在读年级</label>
+          <select id="sel-grade"><option value="">请选择年级</option></select>
+        </div>
+        <div class="form-group">
+          <label for="sel-version">教材版本</label>
+          <select id="sel-version" disabled><option value="">请先选择年级</option></select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="inp-full">数学满分</label>
+          <input type="number" id="inp-full" placeholder="如 120、150" min="1">
+        </div>
+        <div class="form-group">
+          <label for="inp-score">孩子数学成绩</label>
+          <input type="number" id="inp-score" placeholder="最近一次考试成绩" min="0">
+          <div class="score-hint" id="score-hint"></div>
+        </div>
+      </div>
+
+      <button class="btn-submit" id="btn-generate" disabled>查看专属学习规划</button>
+    </div>
+
+    <div id="result-area"></div>
+
+    <div class="footer">
+      海豚AI学 · 让孩子从被动学到主动学
+    </div>
+  </div>
+
+  <script>
+    let MATH_DATA = null;
+    let SCHOOL_DATA = null;
+    let CASCADES = null;
+
+    async function loadData() {
+      const [mathRes, schoolRes, cascadeRes] = await Promise.all([
+        fetch('data/math_data.json'),
+        fetch('data/school_data.json'),
+        fetch('data/cascades.json')
+      ]);
+      MATH_DATA = await mathRes.json();
+      SCHOOL_DATA = await schoolRes.json();
+      CASCADES = await cascadeRes.json();
+      initForm();
+    }
+
+    function initForm() {
+      const selProv = document.getElementById('sel-province');
+      const selCity = document.getElementById('sel-city');
+      const selGrade = document.getElementById('sel-grade');
+      const selVersion = document.getElementById('sel-version');
+      const inpFull = document.getElementById('inp-full');
+      const inpScore = document.getElementById('inp-score');
+      const btn = document.getElementById('btn-generate');
+
+      Object.keys(CASCADES.province_city).forEach(p => {
+        selProv.appendChild(new Option(p, p));
+      });
+
+      const gradeLabels = { '七年级上册': '七年级上册（初一上）', '八年级上册': '八年级上册（初二上）', '九年级全册': '九年级全册（初三）' };
+      Object.keys(CASCADES.grade_version).forEach(g => {
+        selGrade.appendChild(new Option(gradeLabels[g] || g, g));
+      });
+
+      selProv.addEventListener('change', () => {
+        const prov = selProv.value;
+        selCity.innerHTML = '<option value="">请选择城市</option>';
+        selCity.disabled = !prov;
+        if (prov && CASCADES.province_city[prov]) {
+          CASCADES.province_city[prov].forEach(c => {
+            selCity.appendChild(new Option(c, c));
+          });
+        }
+        checkForm();
+      });
+
+      selGrade.addEventListener('change', () => {
+        const grade = selGrade.value;
+        selVersion.innerHTML = '<option value="">请选择教材版本</option>';
+        selVersion.disabled = !grade;
+        if (grade && CASCADES.grade_version[grade]) {
+          CASCADES.grade_version[grade].forEach(v => {
+            selVersion.appendChild(new Option(v, v));
+          });
+        }
+        checkForm();
+      });
+
+      [selCity, selVersion, inpFull, inpScore].forEach(el => {
+        el.addEventListener('change', checkForm);
+        el.addEventListener('input', checkForm);
+      });
+
+      inpScore.addEventListener('input', updateScoreHint);
+      inpFull.addEventListener('input', updateScoreHint);
+
+      btn.addEventListener('click', generateResult);
+
+      function checkForm() {
+        const ready = selProv.value && selCity.value && selGrade.value && selVersion.value
+          && inpFull.value && parseInt(inpFull.value) > 0
+          && inpScore.value && parseInt(inpScore.value) >= 0;
+        btn.disabled = !ready;
+      }
+
+      function updateScoreHint() {
+        const hint = document.getElementById('score-hint');
+        const full = parseFloat(inpFull.value);
+        const score = parseFloat(inpScore.value);
+        if (full > 0 && score >= 0) {
+          const pct = Math.round((score / full) * 100);
+          let cls, text;
+          if (pct <= 60) {
+            cls = 'low'; text = `得分率 ${pct}%（基础薄弱）`;
+          } else if (pct <= 80) {
+            cls = 'mid'; text = `得分率 ${pct}%（中等水平）`;
+          } else {
+            cls = 'high'; text = `得分率 ${pct}%（优秀水平）`;
+          }
+          hint.innerHTML = `<span class="score-badge ${cls}">${text}</span>`;
+        } else {
+          hint.innerHTML = '';
+        }
+      }
+    }
+
+    function getScoreRange(score, full) {
+      const pct = score / full;
+      if (pct <= 0.60) return '0~60%';
+      if (pct <= 0.80) return '61%~80%';
+      return '81%~100%';
+    }
+
+    function escHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function generateResult() {
+      const province = document.getElementById('sel-province').value;
+      const city = document.getElementById('sel-city').value;
+      const grade = document.getElementById('sel-grade').value;
+      const version = document.getElementById('sel-version').value;
+      const fullScore = parseFloat(document.getElementById('inp-full').value);
+      const score = parseFloat(document.getElementById('inp-score').value);
+      const range = getScoreRange(score, fullScore);
+
+      const mathInfo = MATH_DATA[grade]?.[version]?.[range];
+      const schoolInfo = SCHOOL_DATA[province]?.[city];
+
+      if (!mathInfo) {
+        alert('暂未收录该年级+版本+成绩段的数据，请检查输入信息。');
+        return;
+      }
+
+      const area = document.getElementById('result-area');
+      let html = '';
+
+      // ── Module A: Exam overview ──
+      if (schoolInfo) {
+        html += `<h2 class="section-title">📍 ${city}中考概览</h2>`;
+        html += `<div class="exam-card animate-in">`;
+        html += `<div class="city-name">${province} · ${city}</div>`;
+        if (schoolInfo['中考政策']) {
+          html += `<div class="policy">${escHtml(schoolInfo['中考政策'])}</div>`;
+        }
+        html += `<div class="score-lines">`;
+        if (schoolInfo['省重点录取线'] != null) {
+          html += `<div class="score-line-item"><div class="label">省重点录取线</div><div class="value">${schoolInfo['省重点录取线']}</div></div>`;
+        }
+        if (schoolInfo['普高录取线'] != null) {
+          html += `<div class="score-line-item"><div class="label">普高录取线</div><div class="value">${schoolInfo['普高录取线']}</div></div>`;
+        }
+        html += `</div>`;
+        if (schoolInfo['学校']?.length) {
+          html += `<ul class="school-list">`;
+          schoolInfo['学校'].forEach(s => {
+            const levelCls = s['等级'] || '';
+            html += `<li>
+              <span>${escHtml(s['名称'])} <span class="school-level ${levelCls}">${escHtml(s['等级'])}</span></span>
+              <strong>${s['录取线'] != null ? s['录取线'] + '分' : '-'}</strong>
+            </li>`;
+          });
+          html += `</ul>`;
+        }
+        html += `</div>`;
+      }
+
+      // ── Module B: Diagnosis ──
+      html += `<h2 class="section-title">🎯 成绩水平解读</h2>`;
+      const diag = mathInfo['学情解读'] || '';
+      let coreTitle = '', coreDesc = diag;
+      const coreMatch = diag.match(/^核心[：:]\s*(.+?)(?:[。\n]|$)/);
+      if (coreMatch) {
+        coreTitle = coreMatch[1];
+        coreDesc = diag.replace(coreMatch[0], '').trim();
+      }
+      html += `<div class="diagnosis-card animate-in">`;
+      html += `<div class="core-label">当前核心目标</div>`;
+      html += `<div class="core-title">${escHtml(coreTitle || '学习诊断')}</div>`;
+      html += `<div class="core-desc">${escHtml(coreDesc)}</div>`;
+      html += `</div>`;
+
+      // ── Module C: Chapter plans ──
+      html += `<h2 class="section-title">📚 分章节学习规划</h2>`;
+      const allVideos = [];
+      const allExercises = [];
+
+      mathInfo.chapters.forEach((ch, idx) => {
+        const isFirst = idx === 0;
+        html += `<div class="chapter-card ${isFirst ? 'open' : ''} animate-in" style="animation-delay: ${idx * 0.05}s">`;
+        html += `<div class="chapter-header" onclick="this.parentElement.classList.toggle('open')">`;
+        html += `<div class="left">`;
+        html += `<span class="chapter-num">${escHtml(ch['章节'])}</span>`;
+        html += `<span class="chapter-name">${escHtml(ch['内容'])}</span>`;
+        if (ch['月份']) {
+          html += `<span class="chapter-month">${escHtml(ch['月份'])}</span>`;
+        }
+        html += `</div>`;
+        html += `<span class="chapter-arrow">▼</span>`;
+        html += `</div>`;
+
+        html += `<div class="chapter-body">`;
+
+        // Exam points
+        if (ch['考点']?.['基础考点']?.length) {
+          html += `<div class="sub-section">`;
+          html += `<div class="sub-label">✅ 基础考点</div>`;
+          html += `<ul class="tag-list">${ch['考点']['基础考点'].map(t => `<li>${escHtml(t)}</li>`).join('')}</ul>`;
+          html += `</div>`;
+        }
+        if (ch['考点']?.['重难点']?.length) {
+          html += `<div class="sub-section">`;
+          html += `<div class="sub-label">🔥 重难点突破</div>`;
+          html += `<ul class="tag-list hard">${ch['考点']['重难点'].map(t => `<li>${escHtml(t)}</li>`).join('')}</ul>`;
+          html += `</div>`;
+        }
+
+        // Importance
+        if (ch['重要性']) {
+          html += `<div class="sub-section">`;
+          html += `<div class="sub-label">💡 为什么重要</div>`;
+          html += `<p>${escHtml(ch['重要性'])}</p>`;
+          html += `</div>`;
+        }
+
+        // Impact
+        if (ch['后续影响']) {
+          html += `<div class="sub-section">`;
+          html += `<div class="sub-label">🔗 对后续学习的影响</div>`;
+          html += `<p>${escHtml(ch['后续影响'])}</p>`;
+          html += `</div>`;
+        }
+
+        // Problems
+        if (ch['问题']?.length) {
+          html += `<div class="sub-section">`;
+          html += `<div class="sub-label">⚠️ 可能存在的问题</div>`;
+          html += `<ul class="num-list problem">${ch['问题'].map(p => `<li>${escHtml(p)}</li>`).join('')}</ul>`;
+          html += `</div>`;
+        }
+
+        // Solutions
+        if (ch['提升方案']?.length) {
+          html += `<div class="sub-section">`;
+          html += `<div class="sub-label">🚀 提升方案</div>`;
+          html += `<ul class="num-list solution">${ch['提升方案'].map(s => `<li>${escHtml(s)}</li>`).join('')}</ul>`;
+          html += `</div>`;
+        }
+
+        // Dolphin resources
+        const dv = ch['海豚方案']?.['视频'] || [];
+        const de = ch['海豚方案']?.['练习'] || [];
+        if (dv.length || de.length) {
+          html += `<div class="sub-section">`;
+          html += `<div class="sub-label">🐬 海豚推荐资源</div>`;
+          if (dv.length) {
+            html += `<div class="dolphin-group"><div class="dolphin-label">视频课程</div>`;
+            html += `<ul class="dolphin-tag-list video">${dv.map(v => `<li>▶ ${escHtml(v)}</li>`).join('')}</ul></div>`;
+            dv.forEach(v => { if (!allVideos.includes(v)) allVideos.push(v); });
+          }
+          if (de.length) {
+            html += `<div class="dolphin-group"><div class="dolphin-label">配套练习</div>`;
+            html += `<ul class="dolphin-tag-list exercise">${de.map(e => `<li>✎ ${escHtml(e)}</li>`).join('')}</ul></div>`;
+            de.forEach(e => { if (!allExercises.includes(e)) allExercises.push(e); });
+          }
+          html += `</div>`;
+        }
+
+        html += `</div></div>`;
+      });
+
+      // ── Module D: Resource summary ──
+      if (allVideos.length || allExercises.length) {
+        html += `<h2 class="section-title">🐬 海豚资源总览</h2>`;
+        if (allVideos.length) {
+          html += `<div class="resource-card animate-in">`;
+          html += `<h4>▶ 视频课程（共 ${allVideos.length} 节）</h4>`;
+          html += `<ul class="dolphin-tag-list video">${allVideos.map(v => `<li>▶ ${escHtml(v)}</li>`).join('')}</ul>`;
+          html += `</div>`;
+        }
+        if (allExercises.length) {
+          html += `<div class="resource-card animate-in">`;
+          html += `<h4>✎ 配套练习（共 ${allExercises.length} 组）</h4>`;
+          html += `<ul class="dolphin-tag-list exercise">${allExercises.map(e => `<li>✎ ${escHtml(e)}</li>`).join('')}</ul>`;
+          html += `</div>`;
+        }
+      }
+
+      area.innerHTML = html;
+      area.classList.add('visible');
+      setTimeout(() => {
+        area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
